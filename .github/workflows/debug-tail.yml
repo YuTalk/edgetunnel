@@ -14,8 +14,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           npm install -g wrangler@4
-          timeout 25 wrangler tail yutalk --format pretty > tail.log 2>&1 &
-          sleep 8
+          timeout 40 wrangler tail yutalk --format pretty > tail.log 2>&1 &
+          sleep 18
           curl -s -o /dev/null -w "%{http_code}\n" https://yutalk.yutalk000.workers.dev/ || true
-          sleep 12
+          sleep 15
           cat tail.log
