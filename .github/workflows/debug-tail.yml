@@ -1,0 +1,21 @@
+name: Debug Tail
+
+on:
+  workflow_dispatch:
+
+jobs:
+  tail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tail yutalk
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npm install -g wrangler@4
+          timeout 25 wrangler tail yutalk --format pretty > tail.log 2>&1 &
+          sleep 8
+          curl -s -o /dev/null -w "%{http_code}\n" https://yutalk.yutalk000.workers.dev/ || true
+          sleep 12
+          cat tail.log
